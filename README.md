@@ -16,6 +16,11 @@ A fast Raycast extension for exploring airline branding assets.
 - Jump between an airline, its group, the airlines it owns or once owned, and the airline that carried it on.
 - Copy or download any SVG.
 
+## Widgets
+
+- **Airline of the Day:** a new airline every day in Root Search, with its symbol, codes and country.
+- **Whose Symbol Is This?:** guess the airline from its symbol's silhouette, then reveal it or skip to the next one.
+
 ## Issues
 
 Report bugs or suggest improvements by [opening an issue](https://github.com/soaring-symbols/raycast/issues).
