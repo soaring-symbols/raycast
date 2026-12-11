@@ -84,7 +84,7 @@ export const groupAirlines = (airlines: Airline[]) => {
 
 // The folder of the current marks (airlines/ from 0.6, assets/ before), or with `mark` of the older ones
 // introduced in mark.since
-const assetUrl = (airline: Airline, file: string, mark?: HistoricalMarks) =>
+export const assetUrl = (airline: Airline, file: string, mark?: HistoricalMarks) =>
   dataFileUrl(`airlines/${airline.slug}${mark ? `/history/${mark.since}` : ""}/${file}.svg`);
 
 // Other tail designs an airline flies beside its usual tail (JetBlue's

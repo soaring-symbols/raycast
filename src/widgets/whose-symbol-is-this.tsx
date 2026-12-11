@@ -1,7 +1,7 @@
 import { Action, ActionPanel, Color, Icon, Widget } from "@raycast/api";
 import { useCachedPromise, useCachedState } from "@raycast/utils";
 import { useEffect } from "react";
-import { countryName, previewSource, previewUrl } from "../utils/airlines";
+import { assetUrl, countryName, previewSource } from "../utils/airlines";
 import { fetchAirlinesQuietly } from "../utils/fetch";
 import { airlineCodes, brandColor, OpenAirlineInfoAction, randomAirline, withIcons } from "../utils/widget";
 
@@ -26,16 +26,20 @@ export default function WhoseSymbolIsThis() {
     { cacheWriteDebounce: 0 },
   );
 
-  const airline = withIcons(airlines).find((a) => a.slug === slug);
-  const next = () => setQuestion({ slug: randomAirline(airlines)?.slug, revealed: false });
+  // Only airlines with a monochrome icon: it gives the silhouette (see below)
+  const pool = withIcons(airlines).filter((a) => a.assets.icon?.mono);
+  const airline = pool.find((a) => a.slug === slug);
+  const next = () => setQuestion({ slug: randomAirline(pool)?.slug, revealed: false });
 
   // The first question, or a new one when the asked airline left the collection
   useEffect(() => {
     if (airlines.length && !airline) next();
   }, [airlines.length, airline?.slug]);
 
-  const url = airline ? previewUrl(airline, "icon") : undefined;
   const icon = airline ? previewSource(airline, "icon") : undefined;
+  // The silhouette comes from the monochrome icon: tinting a multicolor one in one color merges its overlapping
+  // shapes into a blob (S7's, for one), while the -mono file keeps them apart, drawn for a single color.
+  const silhouette = airline ? assetUrl(airline, "icon-mono") : undefined;
 
   return (
     <Widget.Gauges
@@ -71,8 +75,9 @@ export default function WhoseSymbolIsThis() {
           }
           fraction={revealed ? 1 : 0}
           color={revealed ? (brandColor(airline) ?? Color.SecondaryText) : Color.SecondaryText}
-          // Tinting the icon in one color leaves only its outline: the silhouette to guess from
-          icon={revealed ? icon && { source: icon } : url && { source: url, tintColor: Color.PrimaryText }}
+          icon={
+            revealed ? icon && { source: icon } : silhouette && { source: silhouette, tintColor: Color.PrimaryText }
+          }
         />
       )}
       <Widget.EmptyState title="Whose Symbol Is This?" />
