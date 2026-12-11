@@ -43,6 +43,11 @@
       "title": "Airline of the Day",
       "description": "Meet a new airline every day, with its symbol, codes and country.",
       "interval": "6h"
+    },
+    {
+      "name": "whose-symbol-is-this",
+      "title": "Whose Symbol Is This?",
+      "description": "Guess the airline from its symbol's silhouette, then reveal it."
     }
   ],
   "dependencies": {
