@@ -16,6 +16,10 @@ A fast Raycast extension for exploring airline branding assets.
 - Jump between an airline, its group, the airlines it owns or once owned, and the airline that carried it on.
 - Copy or download any SVG.
 
+## AI
+
+Mention `@soaring-symbols` in Raycast AI to ask about airlines and alliances: "What are the IATA and ICAO codes of Vietnam Airlines?", "Show me the Qantas tail", "Which airlines fly in SkyTeam?". The answers come from the [Soaring Symbols MCP server](https://soaringsymbols.org/docs/mcp), which finds airlines, reads their details and fetches their marks as SVG or PNG.
+
 ## Widgets
 
 - **Airline of the Day:** a new airline every day in Root Search, with its symbol, codes and country.

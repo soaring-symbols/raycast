@@ -50,6 +50,26 @@
       "description": "Guess the airline from its symbol's silhouette, then reveal it."
     }
   ],
+  "ai": {
+    "mcp": {
+      "type": "http",
+      "url": "https://soaringsymbols.org/mcp"
+    },
+    "evals": [
+      {
+        "input": "@soaring-symbols What are the IATA and ICAO codes of Vietnam Airlines?"
+      },
+      {
+        "input": "@soaring-symbols Show me the Qantas tail"
+      },
+      {
+        "input": "@soaring-symbols Which low-cost airlines are in the collection from Japan?"
+      },
+      {
+        "input": "@soaring-symbols Which airlines fly in SkyTeam?"
+      }
+    ]
+  },
   "dependencies": {
     "@raycast/api": "^2.16.1",
     "@raycast/utils": "^2.3.3",

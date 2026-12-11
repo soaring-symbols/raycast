@@ -12,6 +12,7 @@ A Raycast extension for browsing the [Soaring Symbols](https://github.com/soarin
 - `src/components/alliances.tsx` — `useAllianceFilter` (both lists and the airlines the filter lets through, for the commands with the filter; a pushed view can take its parent's lists instead of fetching) and `allianceIcon`.
 - `src/components/searchbar.tsx` — the alliance filter, listing every alliance in the data (disbanded ones match the airlines that flew in them, through `alliance_history`).
 - `src/utils/airlines.ts` — data and SVG URLs (`DATA_LINE`), and the helpers that decide which asset tiles to show, for airlines and alliances. Keep it free of runtime imports of other files: the tests run it through Node's type stripping, which doesn't resolve extensionless paths.
+- `package.json`'s `ai` — the AI tools, served by the website's MCP server (see "Where the data comes from").
 - `src/utils/fetch.ts` — loads the airline and alliance lists from the same release, falling back to the bundled ones.
 - `test/` — unit tests for the pure helpers in `src/utils/airlines.ts`, run by Node's test runner.
 - `assets/extension-icon.png` — the store icon, a 512×512 PNG. It is a copy of `exports/raycast/icon-signal.png` in [soaring-symbols/brand](https://github.com/soaring-symbols/brand), which renders it from the brand mark; change it there first.
@@ -26,6 +27,8 @@ At runtime the extension loads `airlines.json` and the SVGs from the published `
 - A breaking minor release (the next `0.<minor>.0`) never reaches the extension until it is updated, so a library change cannot break it.
 - If the list can't be loaded or isn't a usable airline list (`isAirlineList`: a non-empty array whose entries have a `slug` and `assets`), `fetchAirlines` shows a toast and falls back to `listAirlines()` from the bundled `soaring-symbols` dependency. `useCachedPromise` also shows the last loaded list while a new one loads.
 - Types come from the package (`import type { Airline } from "soaring-symbols"`).
+
+The AI tools are the one exception: `ai.mcp` in `package.json` points Raycast AI at the website's MCP server (`https://soaringsymbols.org/mcp`, in soaring-symbols/website), so they answer from the package release the website was last deployed with, not from `DATA_LINE`, and have no bundled fallback. The extension declares no tools of its own; the `ai.evals` prompts are the examples Raycast shows. A change to the server's tools needs no extension update, but a prompt in `ai.evals` that a tool no longer answers should change with it.
 
 When the library releases a new minor line, update the extension in one change:
 
