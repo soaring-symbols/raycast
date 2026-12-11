@@ -12,7 +12,7 @@ A fast Raycast extension for exploring airline branding assets.
 - See the logos an airline used before, with the years and name each was used under.
 - Browse airline alliances (oneworld, SkyTeam, Star Alliance and those since disbanded), their marks and member airlines, past ones included.
 - Search by name, short name (SWISS, THAI), former name, IATA or ICAO code or callsign, filter by alliance or flag carriers, and type "cargo" for cargo airlines.
-- Airline details: codes, callsign, founding year, country and flag, alliance (with its mark) and former alliances, hubs, and the years flown for airlines that have ceased.
+- Airline details: codes and former codes, callsign, business model, founding year, country and flag, alliance (with its mark) and former alliances, hubs, brand and logo colors, brand guidelines, and the years flown for airlines that have ceased.
 - Jump between an airline, its group, the airlines it owns or once owned, and the airline that carried it on.
 - Copy or download any SVG.
 

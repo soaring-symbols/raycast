@@ -1,4 +1,15 @@
-import { Action, ActionPanel, Color, Icon, LaunchProps, List, environment } from "@raycast/api";
+import {
+  Action,
+  ActionPanel,
+  Clipboard,
+  Color,
+  Icon,
+  LaunchProps,
+  List,
+  Toast,
+  environment,
+  showToast,
+} from "@raycast/api";
 import { useMemo, useState } from "react";
 import { ceasedLabel, getFlagEmoji, operatingYears } from "./utils";
 import type { Airline } from "soaring-symbols";
@@ -7,7 +18,11 @@ import {
   countryName,
   flagCarrierCountries,
   aliasNames,
+  businessModelLabel,
+  formerCodes,
   formerNames,
+  iataCode,
+  markColors,
   groupAirlines,
   previewSource,
   previewUrl,
@@ -15,6 +30,12 @@ import {
 } from "./utils/airlines";
 import { allianceIcon, useAllianceFilter } from "./components/alliances";
 import SearchBar from "./components/searchbar";
+
+// A brand color tag copies its hex code
+const copyColor = async (hex: string) => {
+  await Clipboard.copy(hex);
+  await showToast({ style: Toast.Style.Success, title: `Copied ${hex}` });
+};
 
 // The widgets open it searched to one airline, through launchContext
 export default function ViewAirlineInfo(props: LaunchProps<{ launchContext: { search?: string } }>) {
@@ -87,6 +108,10 @@ export default function ViewAirlineInfo(props: LaunchProps<{ launchContext: { se
 
         const aliases = aliasNames(airline);
         const former = formerNames(airline);
+        const formerCodeChanges = formerCodes(airline);
+        const brandColor = airline.branding?.primary_color;
+        const palette = markColors(airline);
+        const guidelines = airline.branding?.guidelines;
         // The alliance's mark beside its name, once the collection has one
         const memberOf = airline.alliance ? byName.get(airline.alliance) : undefined;
 
@@ -122,8 +147,14 @@ export default function ViewAirlineInfo(props: LaunchProps<{ launchContext: { se
                         <List.Item.Detail.Metadata.TagList.Item text={`${flags} Flag Carrier`} color={Color.Blue} />
                       )}
                       {airline.cargo && <List.Item.Detail.Metadata.TagList.Item text="Cargo" color={Color.Orange} />}
+                      {airline.business_model && (
+                        <List.Item.Detail.Metadata.TagList.Item
+                          text={businessModelLabel(airline.business_model)}
+                          color={Color.Purple}
+                        />
+                      )}
                     </List.Item.Detail.Metadata.TagList>
-                    <List.Item.Detail.Metadata.Label title="IATA" text={airline.iata} />
+                    <List.Item.Detail.Metadata.Label title="IATA" text={iataCode(airline)} />
                     <List.Item.Detail.Metadata.Label title="ICAO" text={airline.icao} />
                     {airline.callsign && <List.Item.Detail.Metadata.Label title="Callsign" text={airline.callsign} />}
                     {years && (
@@ -157,6 +188,9 @@ export default function ViewAirlineInfo(props: LaunchProps<{ launchContext: { se
                     {former.length ? (
                       <List.Item.Detail.Metadata.Label title="Formerly" text={former.join(", ")} />
                     ) : null}
+                    {formerCodeChanges.length ? (
+                      <List.Item.Detail.Metadata.Label title="Former Codes" text={formerCodeChanges.join("; ")} />
+                    ) : null}
                     {relatedRows.map((row) => (
                       <List.Item.Detail.Metadata.TagList key={row.title} title={row.title}>
                         {row.airlines.map((other) => (
@@ -168,15 +202,45 @@ export default function ViewAirlineInfo(props: LaunchProps<{ launchContext: { se
                         ))}
                       </List.Item.Detail.Metadata.TagList>
                     ))}
-                    {airline.website && (
-                      <>
-                        <List.Item.Detail.Metadata.Separator />
-                        <List.Item.Detail.Metadata.Link
-                          title="Website"
-                          text={airline.website.replace(/^https?:\/\//, "")}
-                          target={airline.website}
+                    {brandColor || palette.length ? <List.Item.Detail.Metadata.Separator /> : null}
+                    {/* Select a color to copy its hex code */}
+                    {brandColor && (
+                      <List.Item.Detail.Metadata.TagList title="Brand Color">
+                        <List.Item.Detail.Metadata.TagList.Item
+                          text={brandColor}
+                          color={brandColor}
+                          onAction={() => copyColor(brandColor)}
                         />
-                      </>
+                      </List.Item.Detail.Metadata.TagList>
+                    )}
+                    {palette.length ? (
+                      <List.Item.Detail.Metadata.TagList
+                        title={airline.assets.logo?.colors.length ? "Logo Colors" : "Icon Colors"}
+                      >
+                        {palette.map((hex) => (
+                          <List.Item.Detail.Metadata.TagList.Item
+                            key={hex}
+                            text={hex}
+                            color={hex}
+                            onAction={() => copyColor(hex)}
+                          />
+                        ))}
+                      </List.Item.Detail.Metadata.TagList>
+                    ) : null}
+                    {airline.website || guidelines ? <List.Item.Detail.Metadata.Separator /> : null}
+                    {airline.website && (
+                      <List.Item.Detail.Metadata.Link
+                        title="Website"
+                        text={airline.website.replace(/^https?:\/\//, "")}
+                        target={airline.website}
+                      />
+                    )}
+                    {guidelines && (
+                      <List.Item.Detail.Metadata.Link
+                        title="Brand Guidelines"
+                        text={guidelines.replace(/^https?:\/\//, "")}
+                        target={guidelines}
+                      />
                     )}
                   </List.Item.Detail.Metadata>
                 }
@@ -185,6 +249,7 @@ export default function ViewAirlineInfo(props: LaunchProps<{ launchContext: { se
             actions={
               <ActionPanel>
                 {airline.website && <Action.OpenInBrowser title="Open Website" url={airline.website} />}
+                {guidelines && <Action.OpenInBrowser title="Open Brand Guidelines" icon={Icon.Book} url={guidelines} />}
               </ActionPanel>
             }
           />

@@ -4,6 +4,10 @@ import { describe, it } from "node:test";
 import {
   aliasNames,
   airlinesUrl,
+  businessModelLabel,
+  formerCodes,
+  iataCode,
+  markColors,
   countryName,
   earlierMarks,
   flagCarrierCountries,
@@ -351,6 +355,55 @@ describe("searchKeywords", () => {
     assert.ok(searchKeywords(swiss as never).includes("SWISS"));
     assert.deepEqual(aliasNames(swiss as never), ["SWISS"]);
     assert.deepEqual(aliasNames(airline as never), []);
+  });
+});
+
+describe("former codes, IATA duplicates and business models", () => {
+  const hawaiian = {
+    ...airline,
+    name: "Hawaiian Airlines",
+    iata: "AS",
+    former: [
+      { icao: "HAL", callsign: "HAWAIIAN", until: 2025 },
+      { iata: "HA", until: 2026 },
+    ],
+  };
+
+  it("lists the codes an airline flew under before, oldest first", () => {
+    assert.deepEqual(formerCodes(hawaiian as never), ["ICAO HAL, Callsign HAWAIIAN (until 2025)", "IATA HA (until 2026)"]);
+    assert.deepEqual(formerCodes({ ...airline, former: [{ name: "Old Name", until: 2000 }] } as never), []);
+  });
+
+  it("finds an airline by its former codes and its business model", () => {
+    const keywords = searchKeywords({ ...hawaiian, business_model: "full-service" } as never);
+    assert.ok(keywords.includes("HA"));
+    assert.ok(keywords.includes("HAWAIIAN"));
+    assert.ok(keywords.includes("full-service"));
+  });
+
+  it("stars a controlled duplicate IATA code", () => {
+    assert.equal(iataCode({ iata: "SL", iata_duplicate: true }), "SL*");
+    assert.equal(iataCode({ iata: "SL" }), "SL");
+  });
+
+  it("labels business models as the website does", () => {
+    assert.equal(businessModelLabel("ultra-low-cost"), "Ultra-low-cost");
+    assert.equal(businessModelLabel("something-new"), "something-new");
+  });
+});
+
+describe("markColors", () => {
+  it("takes the logo's colors, else the icon's", () => {
+    const logo = { color: true, mono: true, dark: false, colors: ["#002677", "#94aacb"] };
+    const icon = { color: true, mono: true, dark: false, colors: ["#e31837"] };
+    assert.deepEqual(markColors({ ...airline, assets: { logo, icon } } as never), logo.colors);
+    assert.deepEqual(markColors({ ...airline, assets: { icon } } as never), icon.colors);
+    assert.deepEqual(markColors({ ...airline, assets: {} } as never), []);
+  });
+
+  it("leaves out a mark drawn with gradients", () => {
+    const colors = Array.from({ length: 20 }, (_, i) => `#0000${String(i).padStart(2, "0")}`);
+    assert.deepEqual(markColors({ ...airline, assets: { logo: { colors } } } as never), []);
   });
 });
 

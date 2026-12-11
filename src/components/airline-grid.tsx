@@ -1,6 +1,6 @@
 import { ActionPanel, Action, Grid, Icon } from "@raycast/api";
 import { ceasedLabel, getFlagEmoji } from "../utils";
-import { previewSource, searchKeywords } from "../utils/airlines";
+import { iataCode, previewSource, searchKeywords } from "../utils/airlines";
 import AirlineAssets from "./assets";
 import type { Airline, Alliance } from "soaring-symbols";
 import { useAllianceFilter } from "./alliances";
@@ -56,7 +56,7 @@ export default function AirlineGrid({
                 fallback: Icon.AirplaneFilled,
               }}
               title={airline.name}
-              subtitle={[airline.iata, airline.cargo && "Cargo", ceasedLabel(airline)].filter(Boolean).join(" · ")}
+              subtitle={[iataCode(airline), airline.cargo && "Cargo", ceasedLabel(airline)].filter(Boolean).join(" · ")}
               keywords={searchKeywords(airline)}
               accessory={
                 airline.flag_carrier

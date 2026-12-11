@@ -51,8 +51,51 @@ export const formerNames = (airline: Airline): string[] =>
 type WithAliases = Airline & { aliases?: readonly { name: string }[] };
 export const aliasNames = (airline: WithAliases): string[] => (airline.aliases ?? []).map((alias) => alias.name);
 
-// What both commands search: name, codes, slug, callsign, aliases and former
-// names
+// The codes and callsigns an airline used before, one line per change, oldest
+// first: "IATA HA (until 2026)", "ICAO HAL, Callsign HAWAIIAN (until 2025)".
+// A renamed airline's item lists only the codes that changed with the name.
+export const formerCodes = (airline: Airline): string[] =>
+  (airline.former ?? []).flatMap((item) => {
+    const codes = [
+      item.iata && `IATA ${item.iata}`,
+      item.icao && `ICAO ${item.icao}`,
+      item.callsign && `Callsign ${item.callsign}`,
+    ].filter(Boolean);
+
+    return codes.length ? [`${codes.join(", ")} (until ${item.until})`] : [];
+  });
+
+// The IATA code as IATA lists it: a controlled duplicate, a code IATA gave
+// to two airlines, has an asterisk on every holder but one (SAS Connect's
+// SL*, beside Thai Lion Air's SL)
+export const iataCode = (airline: Pick<Airline, "iata" | "iata_duplicate">): string =>
+  airline.iata_duplicate ? `${airline.iata}*` : airline.iata;
+
+// The package's business models, each with the label the website shows. A
+// model the package adds later shows by its value until it is listed here.
+const BUSINESS_MODELS: Record<string, string> = {
+  "full-service": "Full-service",
+  hybrid: "Hybrid",
+  "low-cost": "Low-cost",
+  "ultra-low-cost": "Ultra-low-cost",
+  leisure: "Leisure",
+  charter: "Charter",
+};
+
+export const businessModelLabel = (model: string): string => BUSINESS_MODELS[model] ?? model;
+
+// The colors the airline's current logo paints with, else its icon's, for
+// the palette in Airline Information. A mark drawn with gradients paints with
+// dozens of stops, which say nothing about its brand: none then.
+const MAX_PALETTE = 8;
+export const markColors = (airline: Airline): readonly string[] => {
+  const colors = airline.assets.logo?.colors.length ? airline.assets.logo.colors : (airline.assets.icon?.colors ?? []);
+
+  return colors.length <= MAX_PALETTE ? colors : [];
+};
+
+// What both commands search: name, codes, slug, callsign, aliases, former
+// names and codes, and the business model
 export const searchKeywords = (airline: Airline): string[] =>
   [
     airline.name,
@@ -62,6 +105,10 @@ export const searchKeywords = (airline: Airline): string[] =>
     airline.callsign,
     ...aliasNames(airline),
     ...formerNames(airline),
+    // Hawaiian Airlines by HA, the code it flew under before Alaska's
+    ...(airline.former ?? []).flatMap((item) => [item.iata, item.icao, item.callsign]),
+    // Typing "low-cost" or "charter" lists the airlines of that model
+    airline.business_model,
     // Typing "cargo" lists the cargo airlines and brands
     airline.cargo ? "cargo" : undefined,
   ].filter((k): k is string => Boolean(k));
