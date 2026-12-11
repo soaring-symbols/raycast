@@ -1,9 +1,9 @@
-import { Action, ActionPanel, Grid, Icon } from "@raycast/api";
+import { Action, ActionPanel, Grid, Icon, Keyboard } from "@raycast/api";
 import { useCachedPromise } from "@raycast/utils";
 import { useMemo } from "react";
 import type { Alliance } from "soaring-symbols";
 import { operatingYears } from "./utils";
-import { allianceCount, allianceMark } from "./utils/airlines";
+import { allianceCount, allianceMark, alliancePageUrl } from "./utils/airlines";
 import { fetchAirlines, fetchAlliances } from "./utils/fetch";
 import AirlineGrid from "./components/airline-grid";
 import { AllianceAssets } from "./components/assets";
@@ -48,6 +48,12 @@ export default function BrowseAlliances() {
                 />
               )}
               {alliance.website && <Action.OpenInBrowser title="Open Website" url={alliance.website} />}
+              <Action.OpenInBrowser
+                title="Open on Soaring Symbols"
+                icon="extension-icon.png"
+                url={alliancePageUrl(alliance)}
+                shortcut={Keyboard.Shortcut.Common.Open}
+              />
             </ActionPanel.Section>
           </ActionPanel>
         }

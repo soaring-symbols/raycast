@@ -9,6 +9,7 @@
 - Airline Information shows each airline's business model (full-service, low-cost, charter…), its brand color and its logo's colors, which copy their hex code when selected, and a link to its brand guidelines when the airline publishes them.
 - Codes and callsigns an airline flew under before are listed as "Former Codes", and search finds them: HA still finds Hawaiian Airlines. Searching "low-cost" or "charter" lists the airlines of that model.
 - Ask Raycast AI about airlines and alliances with `@soaring-symbols`: their codes, hubs, alliances and marks, from the Soaring Symbols MCP server.
+- Open an airline's or an alliance's page on soaringsymbols.org from its actions (⌘O).
 - An IATA code given to two airlines shows IATA's asterisk on the second one, such as SL* for SAS Connect.
 
 ## [Red-Eye] - 2026-11-20

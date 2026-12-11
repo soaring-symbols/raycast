@@ -40,6 +40,12 @@ export const dataFileUrl = (file: string) => `${cdnBase(dataVersion)}/${file}`;
 // until the bundled dependency's AssetType has it.
 const ASSET_TYPES = ["logo", "logo-stacked", "icon", "tail"] as const;
 
+// An airline's or an alliance's page on the website, which lists every one
+// in the package release it was last deployed with
+const WEBSITE = "https://soaringsymbols.org";
+export const airlinePageUrl = (airline: Pick<Airline, "slug">) => `${WEBSITE}/airlines/${airline.slug}`;
+export const alliancePageUrl = (alliance: Pick<Alliance, "slug">) => `${WEBSITE}/alliances/${alliance.slug}`;
+
 // The names a renamed airline flew under before, oldest first (T'way Air
 // for Trinity Airways); `former` also lists codes that changed on their own
 export const formerNames = (airline: Airline): string[] =>

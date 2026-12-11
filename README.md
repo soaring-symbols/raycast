@@ -14,7 +14,7 @@ A fast Raycast extension for exploring airline branding assets.
 - Search by name, short name (SWISS, THAI), former name, IATA or ICAO code or callsign, filter by alliance or flag carriers, and type "cargo" for cargo airlines.
 - Airline details: codes and former codes, callsign, business model, founding year, country and flag, alliance (with its mark) and former alliances, hubs, brand and logo colors, brand guidelines, and the years flown for airlines that have ceased.
 - Jump between an airline, its group, the airlines it owns or once owned, and the airline that carried it on.
-- Copy or download any SVG.
+- Copy or download any SVG, or open the airline's or alliance's page on [soaringsymbols.org](https://soaringsymbols.org).
 
 ## AI
 

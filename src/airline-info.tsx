@@ -4,6 +4,7 @@ import {
   Clipboard,
   Color,
   Icon,
+  Keyboard,
   LaunchProps,
   List,
   Toast,
@@ -17,6 +18,7 @@ import {
   allianceMark,
   countryName,
   flagCarrierCountries,
+  airlinePageUrl,
   aliasNames,
   businessModelLabel,
   formerCodes,
@@ -249,6 +251,12 @@ export default function ViewAirlineInfo(props: LaunchProps<{ launchContext: { se
             actions={
               <ActionPanel>
                 {airline.website && <Action.OpenInBrowser title="Open Website" url={airline.website} />}
+                <Action.OpenInBrowser
+                  title="Open on Soaring Symbols"
+                  icon="extension-icon.png"
+                  url={airlinePageUrl(airline)}
+                  shortcut={Keyboard.Shortcut.Common.Open}
+                />
                 {guidelines && <Action.OpenInBrowser title="Open Brand Guidelines" icon={Icon.Book} url={guidelines} />}
               </ActionPanel>
             }

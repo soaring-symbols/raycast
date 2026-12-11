@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   aliasNames,
+  airlinePageUrl,
+  alliancePageUrl,
   airlinesUrl,
   businessModelLabel,
   formerCodes,
@@ -404,6 +406,13 @@ describe("markColors", () => {
   it("leaves out a mark drawn with gradients", () => {
     const colors = Array.from({ length: 20 }, (_, i) => `#0000${String(i).padStart(2, "0")}`);
     assert.deepEqual(markColors({ ...airline, assets: { logo: { colors } } } as never), []);
+  });
+});
+
+describe("website pages", () => {
+  it("links an airline's and an alliance's page by slug", () => {
+    assert.equal(airlinePageUrl(airline), "https://soaringsymbols.org/airlines/vietnam-airlines");
+    assert.equal(alliancePageUrl({ slug: "skyteam" }), "https://soaringsymbols.org/alliances/skyteam");
   });
 });
 
