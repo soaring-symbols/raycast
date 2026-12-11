@@ -4,7 +4,6 @@ import {
   Clipboard,
   Color,
   Icon,
-  Keyboard,
   LaunchProps,
   List,
   Toast,
@@ -12,7 +11,7 @@ import {
   showToast,
 } from "@raycast/api";
 import { useMemo, useState } from "react";
-import { ceasedLabel, getFlagEmoji, operatingYears } from "./utils";
+import { ceasedLabel, displayUrl, getFlagEmoji, operatingYears } from "./utils";
 import type { Airline } from "soaring-symbols";
 import {
   allianceMark,
@@ -31,6 +30,7 @@ import {
   searchKeywords,
 } from "./utils/airlines";
 import { allianceIcon, useAllianceFilter } from "./components/alliances";
+import { OpenOnSoaringSymbolsAction } from "./components/actions";
 import SearchBar from "./components/searchbar";
 
 // A brand color tag copies its hex code
@@ -204,7 +204,7 @@ export default function ViewAirlineInfo(props: LaunchProps<{ launchContext: { se
                         ))}
                       </List.Item.Detail.Metadata.TagList>
                     ))}
-                    {brandColor || palette.length ? <List.Item.Detail.Metadata.Separator /> : null}
+                    {brandColor || palette.colors.length ? <List.Item.Detail.Metadata.Separator /> : null}
                     {/* Select a color to copy its hex code */}
                     {brandColor && (
                       <List.Item.Detail.Metadata.TagList title="Brand Color">
@@ -215,11 +215,9 @@ export default function ViewAirlineInfo(props: LaunchProps<{ launchContext: { se
                         />
                       </List.Item.Detail.Metadata.TagList>
                     )}
-                    {palette.length ? (
-                      <List.Item.Detail.Metadata.TagList
-                        title={airline.assets.logo?.colors.length ? "Logo Colors" : "Icon Colors"}
-                      >
-                        {palette.map((hex) => (
+                    {palette.colors.length ? (
+                      <List.Item.Detail.Metadata.TagList title={palette.title}>
+                        {palette.colors.map((hex) => (
                           <List.Item.Detail.Metadata.TagList.Item
                             key={hex}
                             text={hex}
@@ -233,14 +231,14 @@ export default function ViewAirlineInfo(props: LaunchProps<{ launchContext: { se
                     {airline.website && (
                       <List.Item.Detail.Metadata.Link
                         title="Website"
-                        text={airline.website.replace(/^https?:\/\//, "")}
+                        text={displayUrl(airline.website)}
                         target={airline.website}
                       />
                     )}
                     {guidelines && (
                       <List.Item.Detail.Metadata.Link
                         title="Brand Guidelines"
-                        text={guidelines.replace(/^https?:\/\//, "")}
+                        text={displayUrl(guidelines)}
                         target={guidelines}
                       />
                     )}
@@ -251,12 +249,7 @@ export default function ViewAirlineInfo(props: LaunchProps<{ launchContext: { se
             actions={
               <ActionPanel>
                 {airline.website && <Action.OpenInBrowser title="Open Website" url={airline.website} />}
-                <Action.OpenInBrowser
-                  title="Open on Soaring Symbols"
-                  icon="extension-icon.png"
-                  url={airlinePageUrl(airline)}
-                  shortcut={Keyboard.Shortcut.Common.Open}
-                />
+                <OpenOnSoaringSymbolsAction url={airlinePageUrl(airline)} />
                 {guidelines && <Action.OpenInBrowser title="Open Brand Guidelines" icon={Icon.Book} url={guidelines} />}
               </ActionPanel>
             }

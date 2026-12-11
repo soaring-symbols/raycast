@@ -77,27 +77,18 @@ export const formerCodes = (airline: Airline): string[] =>
 export const iataCode = (airline: Pick<Airline, "iata" | "iata_duplicate">): string =>
   airline.iata_duplicate ? `${airline.iata}*` : airline.iata;
 
-// The package's business models, each with the label the website shows. A
-// model the package adds later shows by its value until it is listed here.
-const BUSINESS_MODELS: Record<string, string> = {
-  "full-service": "Full-service",
-  hybrid: "Hybrid",
-  "low-cost": "Low-cost",
-  "ultra-low-cost": "Ultra-low-cost",
-  leisure: "Leisure",
-  charter: "Charter",
-};
-
-export const businessModelLabel = (model: string): string => BUSINESS_MODELS[model] ?? model;
+// A business model as the website labels it, the value capitalized: "ultra-low-cost" is Ultra-low-cost
+export const businessModelLabel = (model: string): string => model.charAt(0).toUpperCase() + model.slice(1);
 
 // The colors the airline's current logo paints with, else its icon's, for
 // the palette in Airline Information. A mark drawn with gradients paints with
 // dozens of stops, which say nothing about its brand: none then.
 const MAX_PALETTE = 8;
-export const markColors = (airline: Airline): readonly string[] => {
-  const colors = airline.assets.logo?.colors.length ? airline.assets.logo.colors : (airline.assets.icon?.colors ?? []);
+export const markColors = (airline: Airline): { title: string; colors: readonly string[] } => {
+  const logo = airline.assets.logo?.colors ?? [];
+  const [title, colors] = logo.length ? ["Logo Colors", logo] : ["Icon Colors", airline.assets.icon?.colors ?? []];
 
-  return colors.length <= MAX_PALETTE ? colors : [];
+  return { title, colors: colors.length <= MAX_PALETTE ? colors : [] };
 };
 
 // What both commands search: name, codes, slug, callsign, aliases, former

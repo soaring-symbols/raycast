@@ -1,9 +1,10 @@
-import { ActionPanel, Action, Grid, Icon, Keyboard } from "@raycast/api";
+import { ActionPanel, Action, Grid, Icon } from "@raycast/api";
 import { ceasedLabel, getFlagEmoji } from "../utils";
 import { airlinePageUrl, iataCode, previewSource, searchKeywords } from "../utils/airlines";
 import AirlineAssets from "./assets";
 import type { Airline, Alliance } from "soaring-symbols";
 import { useAllianceFilter } from "./alliances";
+import { OpenOnSoaringSymbolsAction } from "./actions";
 import SearchBar from "./searchbar";
 
 // The airline grid of Browse Airlines, also opened from Browse Alliances on
@@ -75,12 +76,7 @@ export default function AirlineGrid({
                       target={<AirlineAssets {...airline} />}
                     />
                     {airline.website && <Action.OpenInBrowser title="Open Website" url={airline.website} />}
-                    <Action.OpenInBrowser
-                      title="Open on Soaring Symbols"
-                      icon="extension-icon.png"
-                      url={airlinePageUrl(airline)}
-                      shortcut={Keyboard.Shortcut.Common.Open}
-                    />
+                    <OpenOnSoaringSymbolsAction url={airlinePageUrl(airline)} />
                   </ActionPanel.Section>
                 </ActionPanel>
               }

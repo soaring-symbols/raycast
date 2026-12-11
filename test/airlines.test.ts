@@ -390,7 +390,7 @@ describe("former codes, IATA duplicates and business models", () => {
 
   it("labels business models as the website does", () => {
     assert.equal(businessModelLabel("ultra-low-cost"), "Ultra-low-cost");
-    assert.equal(businessModelLabel("something-new"), "something-new");
+    assert.equal(businessModelLabel("something-new"), "Something-new");
   });
 });
 
@@ -398,14 +398,14 @@ describe("markColors", () => {
   it("takes the logo's colors, else the icon's", () => {
     const logo = { color: true, mono: true, dark: false, colors: ["#002677", "#94aacb"] };
     const icon = { color: true, mono: true, dark: false, colors: ["#e31837"] };
-    assert.deepEqual(markColors({ ...airline, assets: { logo, icon } } as never), logo.colors);
-    assert.deepEqual(markColors({ ...airline, assets: { icon } } as never), icon.colors);
-    assert.deepEqual(markColors({ ...airline, assets: {} } as never), []);
+    assert.deepEqual(markColors({ ...airline, assets: { logo, icon } } as never), { title: "Logo Colors", colors: logo.colors });
+    assert.deepEqual(markColors({ ...airline, assets: { icon } } as never), { title: "Icon Colors", colors: icon.colors });
+    assert.deepEqual(markColors({ ...airline, assets: {} } as never).colors, []);
   });
 
   it("leaves out a mark drawn with gradients", () => {
     const colors = Array.from({ length: 20 }, (_, i) => `#0000${String(i).padStart(2, "0")}`);
-    assert.deepEqual(markColors({ ...airline, assets: { logo: { colors } } } as never), []);
+    assert.deepEqual(markColors({ ...airline, assets: { logo: { colors } } } as never).colors, []);
   });
 });
 

@@ -1,4 +1,4 @@
-import { Action, ActionPanel, Grid, Icon, Keyboard } from "@raycast/api";
+import { Action, ActionPanel, Grid, Icon } from "@raycast/api";
 import { useCachedPromise } from "@raycast/utils";
 import { useMemo } from "react";
 import type { Alliance } from "soaring-symbols";
@@ -8,6 +8,7 @@ import { fetchAirlines, fetchAlliances } from "./utils/fetch";
 import AirlineGrid from "./components/airline-grid";
 import { AllianceAssets } from "./components/assets";
 import { allianceIcon } from "./components/alliances";
+import { OpenOnSoaringSymbolsAction } from "./components/actions";
 
 export default function BrowseAlliances() {
   const { isLoading, data: alliances = [] } = useCachedPromise(fetchAlliances);
@@ -48,12 +49,7 @@ export default function BrowseAlliances() {
                 />
               )}
               {alliance.website && <Action.OpenInBrowser title="Open Website" url={alliance.website} />}
-              <Action.OpenInBrowser
-                title="Open on Soaring Symbols"
-                icon="extension-icon.png"
-                url={alliancePageUrl(alliance)}
-                shortcut={Keyboard.Shortcut.Common.Open}
-              />
+              <OpenOnSoaringSymbolsAction url={alliancePageUrl(alliance)} />
             </ActionPanel.Section>
           </ActionPanel>
         }

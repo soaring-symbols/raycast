@@ -10,6 +10,7 @@ A Raycast extension for browsing the [Soaring Symbols](https://github.com/soarin
 - `src/components/airline-grid.tsx` — the airline grid of Browse Airlines, also opened from Browse Alliances on one alliance's members.
 - `src/components/assets.tsx` — the grid of an airline's or an alliance's SVG files, with copy and download actions.
 - `src/components/alliances.tsx` — `useAllianceFilter` (both lists and the airlines the filter lets through, for the commands with the filter; a pushed view can take its parent's lists instead of fetching) and `allianceIcon`.
+- `src/components/actions.tsx` — actions shared by several views, such as `OpenOnSoaringSymbolsAction`.
 - `src/components/searchbar.tsx` — the alliance filter, listing every alliance in the data (disbanded ones match the airlines that flew in them, through `alliance_history`).
 - `src/utils/airlines.ts` — data and SVG URLs (`DATA_LINE`), and the helpers that decide which asset tiles to show, for airlines and alliances. Keep it free of runtime imports of other files: the tests run it through Node's type stripping, which doesn't resolve extensionless paths.
 - `package.json`'s `ai` — the AI tools, served by the website's MCP server (see "Where the data comes from").
