@@ -9,6 +9,7 @@
 - Go from an airline's logos to its information and back: Browse Airlines has a View Airline Information action, and Airline Information a View Airline Assets one.
 - Search airlines by country, by hub or as flag carriers: "Japan", "HAN" or "flag carrier".
 - An IATA code given to two airlines shows IATA's asterisk on the second one, such as SL* for SAS Connect.
+- The extension's icon has larger letters, easier to read at small sizes.
 
 ## [In-Flight Entertainment] - 2026-12-11
 
