@@ -34,7 +34,8 @@ import {
 const [major, minor] = DATA_LINE.split(".").map(Number);
 const release = (patch: number) => `${DATA_LINE}.${patch}`;
 const nextLine = `${major}.${minor + 1}.0`;
-const earlierLine = `${major}.${Math.max(minor - 1, 0)}.9`;
+// The line before 1.0 is of the previous major
+const earlierLine = minor > 0 ? `${major}.${minor - 1}.9` : `${major - 1}.9.9`;
 
 const airline = { name: "Vietnam Airlines", slug: "vietnam-airlines", assets: { logo: { color: true, mono: true } } };
 
