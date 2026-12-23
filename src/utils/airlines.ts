@@ -92,7 +92,7 @@ export const markColors = (airline: Airline): { title: string; colors: readonly 
 };
 
 // What both commands search: name, codes, slug, callsign, aliases, former
-// names and codes, and the business model
+// names and codes, business model, countries and hubs
 export const searchKeywords = (airline: Airline): string[] =>
   [
     airline.name,
@@ -108,6 +108,12 @@ export const searchKeywords = (airline: Airline): string[] =>
     airline.business_model,
     // Typing "cargo" lists the cargo airlines and brands
     airline.cargo ? "cargo" : undefined,
+    // Typing "Japan" lists the airlines of that country, "Denmark" also its
+    // joint flag carrier. Names only: the code VN is Vietnam Airlines' too
+    ...new Set([airline.country, ...flagCarrierCountries(airline)].map(countryName)),
+    airline.flag_carrier ? "flag carrier" : undefined,
+    // Typing "HAN" lists the airlines with a hub there
+    ...(airline.hubs ?? []),
   ].filter((k): k is string => Boolean(k));
 
 // The airline that owns each one, and the ones each owns, looked up by slug.

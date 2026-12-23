@@ -347,6 +347,21 @@ describe("searchKeywords", () => {
     assert.ok(!searchKeywords(airline as never).includes("cargo"));
   });
 
+  it("finds an airline by its country, its hubs and as a flag carrier", () => {
+    const sas = {
+      ...airline,
+      country: "SE",
+      flag_carrier: true,
+      flag_carrier_countries: ["DK", "NO", "SE"],
+      hubs: ["CPH", "ARN"],
+    };
+    const keywords = searchKeywords(sas as never);
+    for (const word of ["Sweden", "Denmark", "Norway", "flag carrier", "CPH", "ARN"]) assert.ok(keywords.includes(word));
+    // The code would mix with the airlines' own
+    assert.ok(!keywords.includes("SE"));
+    assert.ok(!searchKeywords({ ...airline, country: "SE" } as never).includes("flag carrier"));
+  });
+
   it("finds an airline by its aliases", () => {
     const swiss = {
       ...airline,

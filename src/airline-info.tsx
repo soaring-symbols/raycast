@@ -1,15 +1,4 @@
-import {
-  Action,
-  ActionPanel,
-  Clipboard,
-  Color,
-  Icon,
-  LaunchProps,
-  List,
-  Toast,
-  environment,
-  showToast,
-} from "@raycast/api";
+import { Action, ActionPanel, Clipboard, Color, Icon, List, Toast, environment, showToast } from "@raycast/api";
 import { useMemo, useState } from "react";
 import { ceasedLabel, displayUrl, getFlagEmoji, operatingYears } from "./utils";
 import type { Airline } from "soaring-symbols";
@@ -31,6 +20,7 @@ import {
 } from "./utils/airlines";
 import { allianceIcon, useAllianceFilter } from "./components/alliances";
 import { OpenOnSoaringSymbolsAction } from "./components/actions";
+import AirlineAssets from "./components/assets";
 import SearchBar from "./components/searchbar";
 
 // A brand color tag copies its hex code
@@ -39,8 +29,8 @@ const copyColor = async (hex: string) => {
   await showToast({ style: Toast.Style.Success, title: `Copied ${hex}` });
 };
 
-// The widgets open it searched to one airline, through launchContext
-export default function ViewAirlineInfo(props: LaunchProps<{ launchContext: { search?: string } }>) {
+// The widgets open it searched to one airline, through launchContext; Browse Airlines pushes it the same way
+export default function ViewAirlineInfo(props: { launchContext?: { search?: string } }) {
   const {
     isLoading,
     airlines: data,
@@ -50,9 +40,9 @@ export default function ViewAirlineInfo(props: LaunchProps<{ launchContext: { se
     setAlliance,
     filtered: filteredAirlines,
   } = useAllianceFilter();
-  // Opened from a widget for one airline: start on every alliance and don't restore the saved filter, which could
+  // Opened for one airline: start on every alliance and don't restore the saved filter, which could
   // hide the airline, the same way a list opened for one alliance doesn't
-  const fromWidget = Boolean(props.launchContext?.search);
+  const forOneAirline = Boolean(props.launchContext?.search);
   const [searchText, setSearchText] = useState(props.launchContext?.search ?? "");
 
   // Parents and subsidiaries come from the whole list, whatever the filter
@@ -79,7 +69,7 @@ export default function ViewAirlineInfo(props: LaunchProps<{ launchContext: { se
           alliances={alliances}
           selected={alliance}
           onSelect={setAlliance}
-          storeValue={!fromWidget}
+          storeValue={!forOneAirline}
         />
       }
     >
@@ -249,6 +239,11 @@ export default function ViewAirlineInfo(props: LaunchProps<{ launchContext: { se
             actions={
               <ActionPanel>
                 {airline.website && <Action.OpenInBrowser title="Open Website" url={airline.website} />}
+                <Action.Push
+                  title="View Airline Assets"
+                  icon={Icon.AppWindowGrid2x2}
+                  target={<AirlineAssets {...airline} />}
+                />
                 <OpenOnSoaringSymbolsAction url={airlinePageUrl(airline)} />
                 {guidelines && <Action.OpenInBrowser title="Open Brand Guidelines" icon={Icon.Book} url={guidelines} />}
               </ActionPanel>

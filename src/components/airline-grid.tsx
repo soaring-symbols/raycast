@@ -1,6 +1,7 @@
 import { ActionPanel, Action, Grid, Icon } from "@raycast/api";
 import { ceasedLabel, getFlagEmoji } from "../utils";
 import { airlinePageUrl, iataCode, previewSource, searchKeywords } from "../utils/airlines";
+import ViewAirlineInfo from "../airline-info";
 import AirlineAssets from "./assets";
 import type { Airline, Alliance } from "soaring-symbols";
 import { useAllianceFilter } from "./alliances";
@@ -74,6 +75,11 @@ export default function AirlineGrid({
                       title="View Airline Assets"
                       icon={Icon.AppWindowGrid2x2}
                       target={<AirlineAssets {...airline} />}
+                    />
+                    <Action.Push
+                      title="View Airline Information"
+                      icon={Icon.Info}
+                      target={<ViewAirlineInfo launchContext={{ search: airline.name }} />}
                     />
                     {airline.website && <Action.OpenInBrowser title="Open Website" url={airline.website} />}
                     <OpenOnSoaringSymbolsAction url={airlinePageUrl(airline)} />
