@@ -404,6 +404,10 @@ describe("former codes, IATA duplicates and business models", () => {
     assert.equal(iataCode({ iata: "SL" }), "SL");
   });
 
+  it("has none for an airline without an IATA code", () => {
+    assert.equal(iataCode({}), undefined);
+  });
+
   it("labels business models as the website does", () => {
     assert.equal(businessModelLabel("ultra-low-cost"), "Ultra-low-cost");
     assert.equal(businessModelLabel("something-new"), "Something-new");

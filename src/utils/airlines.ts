@@ -73,8 +73,9 @@ export const formerCodes = (airline: Airline): string[] =>
 
 // The IATA code as IATA lists it: a controlled duplicate, a code IATA gave
 // to two airlines, has an asterisk on every holder but one (SAS Connect's
-// SL*, beside Thai Lion Air's SL)
-export const iataCode = (airline: Pick<Airline, "iata" | "iata_duplicate">): string =>
+// SL*, beside Thai Lion Air's SL). None for an airline IATA gave no code
+// (Vietstar Airlines).
+export const iataCode = (airline: Partial<Pick<Airline, "iata" | "iata_duplicate">>): string | undefined =>
   airline.iata_duplicate ? `${airline.iata}*` : airline.iata;
 
 // A business model as the website labels it, the value capitalized: "ultra-low-cost" is Ultra-low-cost

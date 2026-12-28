@@ -146,7 +146,7 @@ export default function ViewAirlineInfo(props: { launchContext?: { search?: stri
                         />
                       )}
                     </List.Item.Detail.Metadata.TagList>
-                    <List.Item.Detail.Metadata.Label title="IATA" text={iataCode(airline)} />
+                    {airline.iata && <List.Item.Detail.Metadata.Label title="IATA" text={iataCode(airline)} />}
                     <List.Item.Detail.Metadata.Label title="ICAO" text={airline.icao} />
                     {airline.callsign && <List.Item.Detail.Metadata.Label title="Callsign" text={airline.callsign} />}
                     {years && (
