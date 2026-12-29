@@ -1,15 +1,15 @@
 import type { Airline, Alliance, AllianceAssetType, AssetType, HistoricalMarks } from "soaring-symbols";
 
-// The npm release line the extension reads, served by jsDelivr. Every 0.6.x
-// release (new airlines, fixed SVGs) arrives without a store update; a
-// breaking 0.7.0 never does. Move this, and the soaring-symbols dependency,
+// The npm release line the extension reads, served by jsDelivr. Every 1.0.x
+// release (new airlines, fixed SVGs) arrives without a store update; 1.1.0,
+// which can remove data, and a breaking 2.0.0 never do. Move this, and the soaring-symbols dependency,
 // to the next line in the same extension update.
-export const DATA_LINE = "0.6";
+export const DATA_LINE = "1.0";
 
-// Asks jsDelivr which release the line points at now, e.g. "0.2.4"
+// Asks jsDelivr which release the line points at now, e.g. "1.0.2"
 export const RESOLVE_URL = `https://data.jsdelivr.com/v1/packages/npm/soaring-symbols/resolved?specifier=${DATA_LINE}`;
 
-// An exact release in the line, e.g. "0.2.4"
+// An exact release in the line, e.g. "1.0.2"
 export const isLineRelease = (version: unknown): version is string =>
   typeof version === "string" && version.startsWith(`${DATA_LINE}.`) && /^\d+\.\d+\.\d+$/.test(version);
 

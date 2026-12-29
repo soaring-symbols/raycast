@@ -10,6 +10,7 @@
 - Search airlines by country, by hub or as flag carriers: "Japan", "HAN" or "flag carrier".
 - An IATA code given to two airlines shows IATA's asterisk on the second one, such as SL* for SAS Connect.
 - The extension's icon is now a single split flap with one large letter, easier to read at small sizes.
+- New airlines and logos keep arriving after the Soaring Symbols 1.0 release.
 
 ## [In-Flight Entertainment] - 2026-12-11
 
